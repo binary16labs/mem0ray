@@ -1,0 +1,36 @@
+{
+  "name": "mem0ray",
+  "version": "1.4.1",
+  "private": true,
+  "description": "Developer dashboard for tracking agent activity and workspace history",
+  "bin": "agent-os-dashboard/server/index.js",
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "build:client": "npm run build --prefix agent-os-dashboard/client",
+    "build:server": "npm install --prefix agent-os-dashboard/server",
+    "build": "npm run build:client && npm run build:server",
+    "mcp": "npm run start --prefix mcp-server",
+    "package": "pkg . --out-path dist && node scripts/inject-icon.js"
+  },
+  "pkg": {
+    "assets": [
+      "agent-os-dashboard/client/dist/**/*",
+      "mem0ray.config.js",
+      "node_modules/systray2/traybin/*",
+      "agent-os-dashboard/server/icon.ico"
+    ],
+    "targets": [
+      "node18-win-x64",
+      "node18-linux-x64",
+      "node18-macos-x64"
+    ]
+  },
+  "devDependencies": {
+    "pkg": "^5.8.1",
+    "resedit": "^3.0.2"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.3.0",
+    "systray2": "^2.1.4"
+  }
+}
